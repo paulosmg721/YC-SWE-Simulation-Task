@@ -1,27 +1,30 @@
 import React from 'react';
-import Card from './Card';
 import './Swimlane.css';
 
 export default class Swimlane extends React.Component {
   render() {
-    const cards = this.props.clients.map(client => {
-      return (
-        <Card
-          key={client.id}
-          id={client.id}
-          name={client.name}
-          description={client.description}
-          status={client.status}
-        />
-      );
-    })
-    return (
-      <div className="Swimlane-column">
-        <div className="Swimlane-title">{this.props.name}</div>
-        <div className="Swimlane-dragColumn" ref={this.props.dragulaRef}>
-          {cards}
-        </div>
-      </div>);
-  }
+    const { name, clients, dragulaRef } = this.props;
 
+    return (
+      <div className="Swimlane">
+        <h3>{name}</h3>
+
+        <div
+          className="Swimlane-column"
+          ref={dragulaRef}
+        >
+          {clients.map(client => (
+            <div
+              key={client.id}
+              data-client-id={client.id}
+              className={`shipping-card ${client.status}`}
+            >
+              <h5>{client.name}</h5>
+              <p>{client.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
 }
